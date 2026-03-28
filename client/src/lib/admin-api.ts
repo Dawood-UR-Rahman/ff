@@ -52,8 +52,10 @@ export const adminApi = {
   getSiteSettings: () => apiCall("/api/admin/site-settings", { headers: getAuthHeaders() }),
   updateSiteSettings: (data: any) =>
     apiCall("/api/admin/site-settings", { method: "PUT", headers: getAuthHeaders(), body: JSON.stringify(data) }),
+  getImapSettings: () => apiCall("/api/admin/settings/imap", { headers: getAuthHeaders() }),
   saveImapSettings: (data: any) =>
     apiCall("/api/admin/settings/imap", { method: "POST", headers: getAuthHeaders(), body: JSON.stringify(data) }),
+  getSmtpSettings: () => apiCall("/api/admin/settings/smtp", { headers: getAuthHeaders() }),
   saveSmtpSettings: (data: any) =>
     apiCall("/api/admin/settings/smtp", { method: "POST", headers: getAuthHeaders(), body: JSON.stringify(data) }),
   testSmtp: () =>

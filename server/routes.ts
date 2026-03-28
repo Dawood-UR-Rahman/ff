@@ -67,6 +67,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   const uploadsDir = path.join(process.cwd(), "uploads");
   app.use("/uploads", express.static(uploadsDir));
 
+  const wordpressDir = path.join(process.cwd(), "Wordpress");
+  app.use("/wordpress", express.static(wordpressDir));
+
   app.use("/api/auth", authRoutes);
   app.use("/api", mailboxRoutes);
   app.use("/api", domainRoutes);

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/tempmail";
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://Dawood:Dawood%401@mavenschatapp.rbbew.mongodb.net/?appName=mavensChatapp";
 
 let isConnected = false;
 

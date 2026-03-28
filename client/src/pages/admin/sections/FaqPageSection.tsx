@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,11 +25,13 @@ export default function FaqPageSection() {
   const { data: content, isLoading } = useQuery({
     queryKey: ["/api/admin/faq-page-content"],
     queryFn: () => adminApi.getFaqPageContent(),
-    select: (data: any) => {
-      setFaqItems(data.faqItems || []);
-      return data;
-    },
   });
+
+  useEffect(() => {
+    if (content?.faqItems) {
+      setFaqItems(content.faqItems);
+    }
+  }, [content?.faqItems]);
 
   const form = useForm<InsertFAQPageContent>({
     resolver: zodResolver(faqPageContentSchema),

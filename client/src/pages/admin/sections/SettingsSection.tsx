@@ -31,6 +31,16 @@ export default function SettingsSection() {
     queryFn: () => adminApi.getAppSettings(),
   });
 
+  const { data: imapSettings } = useQuery({
+    queryKey: ["/api/admin/imap-settings"],
+    queryFn: () => adminApi.getImapSettings(),
+  });
+
+  const { data: smtpSettings } = useQuery({
+    queryKey: ["/api/admin/smtp-settings"],
+    queryFn: () => adminApi.getSmtpSettings(),
+  });
+
   const settingsForm = useForm<InsertAppSettings>({
     resolver: zodResolver(appSettingsSchema),
     defaultValues: { defaultRetentionDays: 5, emailSyncIntervalSeconds: 10, soundNotificationsEnabled: true },
@@ -40,11 +50,13 @@ export default function SettingsSection() {
   const imapForm = useForm<InsertImapSettings>({
     resolver: zodResolver(imapSettingsSchema),
     defaultValues: { host: "", port: 993, user: "", password: "", tls: true },
+    values: imapSettings || undefined,
   });
 
   const smtpForm = useForm<InsertSmtpSettings>({
     resolver: zodResolver(smtpSettingsSchema),
     defaultValues: { host: "", port: 587, user: "", password: "", secure: true },
+    values: smtpSettings || undefined,
   });
 
   const handleSaveAppSettings = async (data: InsertAppSettings) => {
@@ -61,6 +73,7 @@ export default function SettingsSection() {
     try {
       await adminApi.saveImapSettings(data);
       toast({ title: "IMAP settings saved successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/imap-settings"] });
     } catch (error) {
       toast({ title: "Failed to save IMAP settings", description: error instanceof Error ? error.message : "Unknown error", variant: "destructive" });
     }
@@ -70,6 +83,7 @@ export default function SettingsSection() {
     try {
       await adminApi.saveSmtpSettings(data);
       toast({ title: "SMTP settings saved successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/smtp-settings"] });
     } catch (error) {
       toast({ title: "Failed to save SMTP settings", description: error instanceof Error ? error.message : "Unknown error", variant: "destructive" });
     }

@@ -7,7 +7,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth-context";
 import { EmailProvider } from "@/lib/email-context";
 import Home from "@/pages/home";
-import Blog from "@/pages/blog";
 import FAQ from "@/pages/faq";
 import TemporaryEmail from "@/pages/temporary-email";
 import DisposableEmail from "@/pages/disposable-email";
@@ -24,7 +23,6 @@ const Contact = lazy(() => import("@/pages/contact"));
 const Privacy = lazy(() => import("@/pages/privacy"));
 const Terms = lazy(() => import("@/pages/terms"));
 const About = lazy(() => import("@/pages/about"));
-const BlogPost = lazy(() => import("@/pages/blog-post"));
 const Dashboard = lazy(() => import("@/pages/dashboard"));
 const Admin = lazy(() => import("@/pages/admin"));
 
@@ -51,8 +49,7 @@ function Router() {
       <Route path="/reset-password" component={ResetPassword} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/admin" component={Admin} />
-      <Route path="/blog" component={Blog} />
-      <Route path="/blog/:slug" component={BlogPost} />
+      <Route path="/blogs" component={() => window.location.href = "/wordpress"} />
       <Route path="/contact" component={Contact} />
       <Route path="/about" component={About} />
       <Route path="/faq" component={FAQ} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, Save, Home } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -21,10 +21,19 @@ export default function HomepageSection() {
     queryFn: () => adminApi.getHomepageContent(),
   });
 
-  const [heroTitle, setHeroTitle] = useState(content?.heroContent?.title || "");
-  const [heroSubtitle, setHeroSubtitle] = useState(content?.heroContent?.subtitle || "");
-  const [heroButtonText, setHeroButtonText] = useState(content?.heroContent?.generateButtonText || "");
-  const [faqItems, setFaqItems] = useState<FaqItem[]>(content?.faqItems || []);
+  const [heroTitle, setHeroTitle] = useState("");
+  const [heroSubtitle, setHeroSubtitle] = useState("");
+  const [heroButtonText, setHeroButtonText] = useState("");
+  const [faqItems, setFaqItems] = useState<FaqItem[]>([]);
+
+  useEffect(() => {
+    if (content) {
+      setHeroTitle(content.heroContent?.title || "");
+      setHeroSubtitle(content.heroContent?.subtitle || "");
+      setHeroButtonText(content.heroContent?.generateButtonText || "");
+      setFaqItems(content.faqItems || []);
+    }
+  }, [content]);
 
   const addFaq = () => setFaqItems([...faqItems, { question: "", answer: "" }]);
   const updateFaq = (i: number, field: "question" | "answer", val: string) => {
@@ -80,7 +89,7 @@ export default function HomepageSection() {
               <Label htmlFor="hero-title">Title</Label>
               <Input
                 id="hero-title"
-                value={heroTitle || content?.heroContent?.title || ""}
+                value={heroTitle}
                 onChange={(e) => setHeroTitle(e.target.value)}
                 placeholder="Instant Temporary Email"
                 data-testid="input-hero-title"
@@ -90,7 +99,7 @@ export default function HomepageSection() {
               <Label htmlFor="hero-subtitle">Subtitle</Label>
               <Textarea
                 id="hero-subtitle"
-                value={heroSubtitle || content?.heroContent?.subtitle || ""}
+                value={heroSubtitle}
                 onChange={(e) => setHeroSubtitle(e.target.value)}
                 placeholder="Protect your privacy with disposable email addresses"
                 data-testid="input-hero-subtitle"
@@ -100,7 +109,7 @@ export default function HomepageSection() {
               <Label htmlFor="hero-button">Button Text</Label>
               <Input
                 id="hero-button"
-                value={heroButtonText || content?.heroContent?.generateButtonText || ""}
+                value={heroButtonText}
                 onChange={(e) => setHeroButtonText(e.target.value)}
                 placeholder="Generate Email Address"
                 data-testid="input-hero-button"
@@ -118,7 +127,7 @@ export default function HomepageSection() {
             </Button>
           </div>
           <div className="space-y-4 max-h-80 overflow-y-auto">
-            {(faqItems.length > 0 ? faqItems : content?.faqItems || []).map((item, i) => (
+            {faqItems.map((item, i) => (
               <div key={i} className="p-3 border border-border rounded-lg space-y-2">
                 <div className="flex items-center justify-between">
                   <Label className="text-xs text-muted-foreground">FAQ {i + 1}</Label>
@@ -141,7 +150,7 @@ export default function HomepageSection() {
                 />
               </div>
             ))}
-            {faqItems.length === 0 && (!content?.faqItems || content.faqItems.length === 0) && (
+            {faqItems.length === 0 && (
               <p className="text-sm text-muted-foreground text-center py-4">No FAQ items yet</p>
             )}
           </div>
